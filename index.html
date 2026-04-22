@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PD-On | EPL AI 콘텐츠 자동화 플랫폼</title>
+  <meta name="description" content="PD-On은 EPL 경기 데이터를 자동으로 수집·분석하여 유튜브 쇼츠 콘텐츠를 생성하는 멀티 에이전트 AI 플랫폼입니다. 경기 종료 후 6분 만에 완성된 영상이 업로드됩니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-pd">PD</span><span class="logo-dash">-</span><span class="logo-on">On</span>
+        <span class="logo-badge">BETA</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#about">서비스 소개</a></li>
+        <li><a href="#how">작동 방식</a></li>
+        <li><a href="#features">핵심 기능</a></li>
+        <li><a href="#pipeline">파이프라인</a></li>
+        <li><a href="#comparison">비교</a></li>
+        <li><a href="#pricing">요금제</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#contact" class="btn-primary">무료로 시작하기</a>
+      </div>
+      <button class="nav-hamburger" id="hamburger" aria-label="메뉴">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>EPL 멀티 에이전트 AI 플랫폼</span>
+      </div>
+      <h1 class="hero-title">
+        경기 종료 후&nbsp;<br />
+        <span class="gradient-text">6분</span> 만에<br />
+        유튜브 쇼츠 완성
+      </h1>
+      <p class="hero-desc">
+        PD-On은 EPL 경기 데이터를 <strong>자동 수집·분석</strong>하여<br />
+        xG, 점유율, 전술 분석을 담은 영상을<br />
+        인간의 검토 6분만으로 완성하는 AI 콘텐츠 자동화 플랫폼입니다.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary btn-lg" id="hero-cta-start">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 3l14 9-14 9V3z" fill="currentColor"/></svg>
+          무료로 시작하기
+        </a>
+        <a href="#how" class="btn-ghost btn-lg" id="hero-cta-learn">
+          작동 방식 보기
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-target="6">0</span>
+          <span class="stat-unit">분</span>
+          <div class="stat-label">인간 검토 시간</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="98">0</span>
+          <span class="stat-unit">%</span>
+          <div class="stat-label">자동화율</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="380">0</span>
+          <span class="stat-unit">+</span>
+          <div class="stat-label">EPL 경기/시즌</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="8">0</span>
+          <span class="stat-unit">개</span>
+          <div class="stat-label">AI 에이전트</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="dashboard-mockup">
+        <div class="mockup-header">
+          <div class="mockup-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="mockup-title">PD-On Dashboard</span>
+          <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+        </div>
+        <div class="mockup-body">
+          <div class="match-card">
+            <div class="team home">
+              <span class="team-abbr">MCI</span>
+              <span class="team-name">Man City</span>
+            </div>
+            <div class="score-center">
+              <div class="score">2 – 1</div>
+              <div class="match-time">75'</div>
+            </div>
+            <div class="team away">
+              <span class="team-abbr">LIV</span>
+              <span class="team-name">Liverpool</span>
+            </div>
+          </div>
+          <div class="stats-row">
+            <div class="stat-bar-block">
+              <div class="stat-bar-label">xG</div>
+              <div class="stat-bar-wrap">
+                <div class="stat-bar-fill home-fill" style="width:62%">2.14</div>
+                <div class="stat-bar-fill away-fill" style="width:38%">1.88</div>
+              </div>
+            </div>
+            <div class="stat-bar-block">
+              <div class="stat-bar-label">점유율</div>
+              <div class="stat-bar-wrap">
+                <div class="stat-bar-fill home-fill" style="width:58%">58%</div>
+                <div class="stat-bar-fill away-fill" style="width:42%">42%</div>
+              </div>
+            </div>
+            <div class="stat-bar-block">
+              <div class="stat-bar-label">유효 슈팅</div>
+              <div class="stat-bar-wrap">
+                <div class="stat-bar-fill home-fill" style="width:55%">7</div>
+                <div class="stat-bar-fill away-fill" style="width:45%">5</div>
+              </div>
+            </div>
+          </div>
+          <div class="agent-status-row">
+            <div class="agent-chip active">
+              <span class="agent-icon">🤖</span>
+              <span>데이터 수집</span>
+              <span class="chip-status done">완료</span>
+            </div>
+            <div class="agent-chip active">
+              <span class="agent-icon">📊</span>
+              <span>통계 분석</span>
+              <span class="chip-status done">완료</span>
+            </div>
+            <div class="agent-chip running">
+              <span class="agent-icon">🎬</span>
+              <span>영상 편집</span>
+              <span class="chip-status running-status">처리중</span>
+            </div>
+            <div class="agent-chip pending">
+              <span class="agent-icon">📤</span>
+              <span>업로드</span>
+              <span class="chip-status pending-status">대기</span>
+            </div>
+          </div>
+          <div class="shorts-preview">
+            <div class="shorts-thumb">
+              <div class="shorts-icon">▶</div>
+              <div class="shorts-overlay">
+                <span>MCI 2-1 LIV | xG 분석 쇼츠</span>
+              </div>
+            </div>
+            <div class="shorts-info">
+              <div class="shorts-title">맨시티 vs 리버풀<br/>전술 심층 분석</div>
+              <div class="shorts-meta">
+                <span>🎥 Shorts 생성 중...</span>
+                <span class="time-remaining">약 4분 남음</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">서비스 소개</div>
+        <h2>PD-On은 무엇인가</h2>
+        <p class="section-desc">
+          PD-On은 EPL(잉글랜드 프리미어리그) 경기 데이터를 자동으로 수집·분석하여<br />
+          유튜브 쇼츠 콘텐츠를 생산하는 멀티 에이전트 자동화 플랫폼입니다.<br />
+          경기 종료 후 약 <strong class="highlight">6분의 인간 검토</strong>만으로 완성된 영상이 업로드됩니다.
+        </p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card" data-aos="fade-up" data-delay="0">
+          <div class="about-icon">⚽</div>
+          <h3>EPL 전문 데이터</h3>
+          <p>모든 EPL 경기의 실시간 데이터를 합법적으로 수집합니다. 저작권 제로 — 데이터와 인포그래픽만 사용하여 법적 리스크를 완전히 제거합니다.</p>
+        </div>
+        <div class="about-card" data-aos="fade-up" data-delay="100">
+          <div class="about-icon">🤖</div>
+          <h3>멀티 에이전트 AI</h3>
+          <p>8개의 전문 AI 에이전트가 데이터 수집부터 영상 편집, 업로드까지 전 과정을 자동으로 처리합니다. 인간의 개입은 최종 검토 6분뿐입니다.</p>
+        </div>
+        <div class="about-card" data-aos="fade-up" data-delay="200">
+          <div class="about-icon">📊</div>
+          <h3>xG 기반 심층 분석</h3>
+          <p>단순 골·어시스트를 넘어 xG, 점유율, 패스 성공률, 압박 강도 등 고급 지표를 기반으로 경기 본질을 분석하는 콘텐츠를 생성합니다.</p>
+        </div>
+        <div class="about-card" data-aos="fade-up" data-delay="300">
+          <div class="about-icon">🎬</div>
+          <h3>유튜브 쇼츠 최적화</h3>
+          <p>세로형 쇼츠 포맷에 최적화된 자동 편집 파이프라인으로 시청자 유지율을 극대화하는 콘텐츠 구조를 자동 생성합니다.</p>
+        </div>
+        <div class="about-card" data-aos="fade-up" data-delay="400">
+          <div class="about-icon">💰</div>
+          <h3>회계적 관점 분석</h3>
+          <p>구단 재정 가치를 분석하여 이적 시장과 구단 경영을 회계적 시각에서 해석하는 차별화된 콘텐츠를 제공합니다.</p>
+        </div>
+        <div class="about-card" data-aos="fade-up" data-delay="500">
+          <div class="about-icon">🌐</div>
+          <h3>EPL 전문 채널</h3>
+          <p>EPL 경기 분석에만 집중한 틈새 포지셔닝으로 타깃 시청자층을 명확히 하여 채널 성장 속도를 가속화합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how section" id="how">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">작동 방식</div>
+        <h2>경기 종료 → 업로드까지<br />자동화 파이프라인</h2>
+      </div>
+      <div class="pipeline-steps">
+        <div class="pipeline-step" id="step-1">
+          <div class="step-number">01</div>
+          <div class="step-icon">📡</div>
+          <div class="step-content">
+            <h3>실시간 데이터 수집</h3>
+            <p>경기 시작과 동시에 AI 에이전트가 opta, fbref, understat 등에서 실시간 경기 데이터를 자동 수집합니다.</p>
+            <div class="step-tags">
+              <span>xG</span><span>점유율</span><span>패스맵</span><span>슈팅맵</span>
+            </div>
+          </div>
+        </div>
+        <div class="pipeline-connector">
+          <div class="connector-line"></div>
+          <div class="connector-arrow">↓</div>
+        </div>
+        <div class="pipeline-step" id="step-2">
+          <div class="step-number">02</div>
+          <div class="step-icon">🧠</div>
+          <div class="step-content">
+            <h3>AI 통계 분석</h3>
+            <p>수집된 데이터를 기반으로 경기의 핵심 인사이트를 자동 추출합니다. xG 패스성공률·점유율 분석이 핵심입니다.</p>
+            <div class="step-tags">
+              <span>LLM 분석</span><span>인사이트 추출</span><span>스크립트 생성</span>
+            </div>
+          </div>
+        </div>
+        <div class="pipeline-connector">
+          <div class="connector-line"></div>
+          <div class="connector-arrow">↓</div>
+        </div>
+        <div class="pipeline-step" id="step-3">
+          <div class="step-number">03</div>
+          <div class="step-icon">🎨</div>
+          <div class="step-content">
+            <h3>인포그래픽 자동 생성</h3>
+            <p>분석 결과를 바탕으로 시각적으로 매력적인 인포그래픽과 차트를 자동 생성합니다. 저작권 이슈 없는 데이터 기반 콘텐츠입니다.</p>
+            <div class="step-tags">
+              <span>차트 생성</span><span>인포그래픽</span><span>저작권 프리</span>
+            </div>
+          </div>
+        </div>
+        <div class="pipeline-connector">
+          <div class="connector-line"></div>
+          <div class="connector-arrow">↓</div>
+        </div>
+        <div class="pipeline-step" id="step-4">
+          <div class="step-number">04</div>
+          <div class="step-icon">🎬</div>
+          <div class="step-content">
+            <h3>영상 자동 편집</h3>
+            <p>생성된 인포그래픽, AI 나레이션, 자막을 결합하여 유튜브 쇼츠 최적화 영상을 자동으로 편집합니다.</p>
+            <div class="step-tags">
+              <span>자동 편집</span><span>AI 나레이션</span><span>자막 생성</span>
+            </div>
+          </div>
+        </div>
+        <div class="pipeline-connector">
+          <div class="connector-line"></div>
+          <div class="connector-arrow">↓</div>
+        </div>
+        <div class="pipeline-step highlight-step" id="step-5">
+          <div class="step-number">05</div>
+          <div class="step-icon">👨‍💼</div>
+          <div class="step-content">
+            <h3>인간 검토 <span class="highlight">6분</span></h3>
+            <p>완성된 영상을 6분간 검토 후 승인하면 자동 업로드됩니다. 전체 생산 과정에서 인간의 개입은 이것뿐입니다.</p>
+            <div class="step-tags">
+              <span>✅ 최종 검토</span><span>원클릭 승인</span><span>자동 업로드</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">핵심 기능</div>
+        <h2>일반 스포츠 채널과<br />무엇이 다른가</h2>
+      </div>
+      <div class="comparison-table-wrap">
+        <table class="comparison-table" id="comparison-table">
+          <thead>
+            <tr>
+              <th class="col-feature">비교 항목</th>
+              <th class="col-general">일반 스포츠 소스 채널</th>
+              <th class="col-pdon">PD-On</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-feature">저작권 문제</td>
+              <td class="col-general negative">
+                <span class="neg-icon">✗</span>
+                경기 클립 재업로드 (저작권 위험)
+              </td>
+              <td class="col-pdon positive">
+                <span class="pos-icon">✓</span>
+                저작권 제로: 데이터 + 인포그래픽만 사용
+              </td>
+            </tr>
+            <tr>
+              <td class="col-feature">분석 방식</td>
+              <td class="col-general negative">
+                <span class="neg-icon">✗</span>
+                감상형 리뷰 위주
+              </td>
+              <td class="col-pdon positive">
+                <span class="pos-icon">✓</span>
+                xG·패스성공률·점유율 기반 데이터 분석
+              </td>
+            </tr>
+            <tr>
+              <td class="col-feature">제작 시간</td>
+              <td class="col-general negative">
+                <span class="neg-icon">✗</span>
+                수동 편집 (2~4시간/편)
+              </td>
+              <td class="col-pdon positive">
+                <span class="pos-icon">✓</span>
+                자동화 파이프라인 (6분 검토)
+              </td>
+            </tr>
+            <tr>
+              <td class="col-feature">콘텐츠 형태</td>
+              <td class="col-general negative">
+                <span class="neg-icon">✗</span>
+                단순 영상 재가공
+              </td>
+              <td class="col-pdon positive">
+                <span class="pos-icon">✓</span>
+                회계적 관점 분절 — 구단 재정 가치 분석
+              </td>
+            </tr>
+            <tr>
+              <td class="col-feature">경쟁자 수</td>
+              <td class="col-general negative">
+                <span class="neg-icon">✗</span>
+                경쟁자 수천 개
+              </td>
+              <td class="col-pdon positive">
+                <span class="pos-icon">✓</span>
+                틈새 포지션: EPL 재무 분석 채널
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPELINE / AGENTS -->
+  <section class="agents section" id="pipeline">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">멀티 에이전트 시스템</div>
+        <h2>8개의 AI 에이전트가<br />협력하는 방식</h2>
+        <p class="section-desc">각 에이전트는 독립적으로 작동하면서 유기적으로 연결되어 완전 자동화 파이프라인을 구성합니다.</p>
+      </div>
+      <div class="agents-grid">
+        <div class="agent-card" id="agent-1">
+          <div class="agent-number">A1</div>
+          <div class="agent-card-icon">📡</div>
+          <h4>데이터 수집 에이전트</h4>
+          <p>경기 실시간 통계 자동 수집</p>
+          <div class="agent-badge">Data Collector</div>
+        </div>
+        <div class="agent-card" id="agent-2">
+          <div class="agent-number">A2</div>
+          <div class="agent-card-icon">🔢</div>
+          <h4>xG 분석 에이전트</h4>
+          <p>기대 골, 기대 어시스트 심층 분석</p>
+          <div class="agent-badge">xG Analyzer</div>
+        </div>
+        <div class="agent-card" id="agent-3">
+          <div class="agent-number">A3</div>
+          <div class="agent-card-icon">📝</div>
+          <h4>스크립트 에이전트</h4>
+          <p>LLM 기반 해설 스크립트 자동 생성</p>
+          <div class="agent-badge">Scriptwriter</div>
+        </div>
+        <div class="agent-card" id="agent-4">
+          <div class="agent-number">A4</div>
+          <div class="agent-card-icon">🎨</div>
+          <h4>인포그래픽 에이전트</h4>
+          <p>데이터 시각화 자동 생성</p>
+          <div class="agent-badge">Infographic Gen</div>
+        </div>
+        <div class="agent-card" id="agent-5">
+          <div class="agent-number">A5</div>
+          <div class="agent-card-icon">🎙️</div>
+          <h4>나레이션 에이전트</h4>
+          <p>TTS 기반 자연스러운 음성 생성</p>
+          <div class="agent-badge">Narrator</div>
+        </div>
+        <div class="agent-card" id="agent-6">
+          <div class="agent-number">A6</div>
+          <div class="agent-card-icon">✂️</div>
+          <h4>영상 편집 에이전트</h4>
+          <p>쇼츠 최적화 자동 편집</p>
+          <div class="agent-badge">Video Editor</div>
+        </div>
+        <div class="agent-card" id="agent-7">
+          <div class="agent-number">A7</div>
+          <div class="agent-card-icon">🔍</div>
+          <h4>품질 검증 에이전트</h4>
+          <p>콘텐츠 품질 자동 검수</p>
+          <div class="agent-badge">QA Agent</div>
+        </div>
+        <div class="agent-card" id="agent-8">
+          <div class="agent-number">A8</div>
+          <div class="agent-card-icon">📤</div>
+          <h4>업로드 에이전트</h4>
+          <p>YouTube API 자동 업로드</p>
+          <div class="agent-badge">Uploader</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <section class="metrics section" id="metrics">
+    <div class="container">
+      <div class="metrics-grid">
+        <div class="metric-card big-metric">
+          <div class="metric-icon">⚡</div>
+          <div class="metric-value"><span class="count-up" data-target="6">0</span><span class="metric-unit">분</span></div>
+          <div class="metric-label">경기 종료부터 업로드까지<br />인간 소요 시간</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">📹</div>
+          <div class="metric-value"><span class="count-up" data-target="380">0</span><span class="metric-unit">+</span></div>
+          <div class="metric-label">시즌당 EPL 경기 수</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">💰</div>
+          <div class="metric-value"><span class="count-up" data-target="95">0</span><span class="metric-unit">%</span></div>
+          <div class="metric-label">제작 비용 절감률</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">🤖</div>
+          <div class="metric-value"><span class="count-up" data-target="8">0</span><span class="metric-unit">개</span></div>
+          <div class="metric-label">협력하는 AI 에이전트</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">📊</div>
+          <div class="metric-value"><span class="count-up" data-target="40">0</span><span class="metric-unit">+</span></div>
+          <div class="metric-label">분석 지표 수</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing section" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">요금제</div>
+        <h2>합리적인 가격으로<br />AI 제작 파이프라인을</h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card" id="plan-starter">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">
+            <span class="price-currency">₩</span>
+            <span class="price-amount">49,000</span>
+            <span class="price-period">/월</span>
+          </div>
+          <div class="plan-desc">개인 유튜버를 위한 시작 플랜</div>
+          <ul class="plan-features">
+            <li>✓ 월 최대 30편 자동 생성</li>
+            <li>✓ xG 기본 분석</li>
+            <li>✓ 자동 자막 생성</li>
+            <li>✓ 1개 유튜브 채널 연동</li>
+            <li class="disabled">✗ 회계 분석 리포트</li>
+            <li class="disabled">✗ 커스텀 인포그래픽</li>
+          </ul>
+          <a href="#contact" class="btn-outline" id="plan-starter-cta">시작하기</a>
+        </div>
+        <div class="pricing-card featured" id="plan-pro">
+          <div class="plan-badge">인기</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price">
+            <span class="price-currency">₩</span>
+            <span class="price-amount">149,000</span>
+            <span class="price-period">/월</span>
+          </div>
+          <div class="plan-desc">성장하는 채널을 위한 전문가 플랜</div>
+          <ul class="plan-features">
+            <li>✓ 무제한 자동 생성</li>
+            <li>✓ xG 심층 분석</li>
+            <li>✓ AI 나레이션 커스터마이징</li>
+            <li>✓ 3개 유튜브 채널 연동</li>
+            <li>✓ 회계 분석 리포트</li>
+            <li>✓ 커스텀 인포그래픽</li>
+          </ul>
+          <a href="#contact" class="btn-primary" id="plan-pro-cta">무료 체험 시작</a>
+        </div>
+        <div class="pricing-card" id="plan-enterprise">
+          <div class="plan-name">Enterprise</div>
+          <div class="plan-price">
+            <span class="price-currency"></span>
+            <span class="price-amount">문의</span>
+          </div>
+          <div class="plan-desc">미디어 에이전시·대형 채널을 위한 플랜</div>
+          <ul class="plan-features">
+            <li>✓ Pro 플랜 전체 포함</li>
+            <li>✓ 화이트라벨 대시보드</li>
+            <li>✓ API 직접 연동</li>
+            <li>✓ 전담 매니저 배정</li>
+            <li>✓ SLA 보장</li>
+            <li>✓ 맞춤 에이전트 개발</li>
+          </ul>
+          <a href="#contact" class="btn-outline" id="plan-enterprise-cta">상담 요청</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / CTA -->
+  <section class="cta-section section" id="contact">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-glow"></div>
+        <div class="cta-content">
+          <div class="cta-tag">지금 바로 시작하세요</div>
+          <h2>EPL 콘텐츠 제작의<br />미래를 경험하세요</h2>
+          <p>경기 종료 6분 후, 완성된 분석 쇼츠가 자동으로 업로드됩니다.<br />지금 베타 신청을 하시면 3개월 무료 이용권을 드립니다.</p>
+          <form class="cta-form" id="contact-form">
+            <input type="text" id="form-name" placeholder="이름" required />
+            <input type="email" id="form-email" placeholder="이메일" required />
+            <select id="form-plan">
+              <option value="">관심 플랜 선택</option>
+              <option value="starter">Starter</option>
+              <option value="pro">Pro</option>
+              <option value="enterprise">Enterprise</option>
+            </select>
+            <button type="submit" class="btn-primary btn-lg" id="form-submit">베타 신청하기 🚀</button>
+          </form>
+          <div class="cta-note">* 스팸 없음. 언제든지 취소 가능.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <span class="logo-pd">PD</span><span class="logo-dash">-</span><span class="logo-on">On</span>
+          </div>
+          <p>EPL 경기 데이터를 AI로 자동 분석하여<br />유튜브 쇼츠 콘텐츠를 생성하는 플랫폼</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h5>서비스</h5>
+            <a href="#about">소개</a>
+            <a href="#how">작동 방식</a>
+            <a href="#features">기능</a>
+            <a href="#pricing">요금제</a>
+          </div>
+          <div class="footer-col">
+            <h5>더 알아보기</h5>
+            <a href="#">블로그</a>
+            <a href="#">문서</a>
+            <a href="#">API</a>
+            <a href="#">로드맵</a>
+          </div>
+          <div class="footer-col">
+            <h5>법적 고지</h5>
+            <a href="#">이용약관</a>
+            <a href="#">개인정보처리방침</a>
+            <a href="#">저작권 정책</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 PD-On. All rights reserved.</span>
+        <span>Made with 🤖 AI</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">✅</span>
+    <span id="toast-msg">베타 신청이 완료되었습니다!</span>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
