@@ -10,6 +10,7 @@ import TtsPanel from './components/TtsPanel'
 import Timeline from './components/Timeline'
 import BuildPanel from './components/BuildPanel'
 import SettingsModal from './components/SettingsModal'
+import ProjectLoaderPanel from './components/ProjectLoaderPanel'
 
 export default function App() {
   const { settings, setSettings } = useProjectStore()
@@ -134,6 +135,7 @@ export default function App() {
 
         {activeTab === 'tracks' ? (
           <div className="grid grid-cols-1 gap-3">
+            <ProjectLoaderPanel />
             <ImageTrackPanel />
             <SubtitleTrackPanel />
             <NarrationPanel />

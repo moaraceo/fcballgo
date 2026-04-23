@@ -1,10 +1,13 @@
 import { create } from 'zustand'
-import { ImageItem, SubtitleItem, NarrationItem, SrtFile, ProjectSettings } from '../types'
+import { ImageItem, SubtitleItem, NarrationItem, SrtFile, ProjectSettings, LoadedProject } from '../types'
 
 interface ProjectStore {
   // 프로젝트 설정
   settings: ProjectSettings
   setSettings: (s: Partial<ProjectSettings>) => void
+
+  loadedProject: LoadedProject | null
+  setLoadedProject: (project: LoadedProject | null) => void
 
   // 이미지 트랙
   images: ImageItem[]
@@ -30,6 +33,7 @@ interface ProjectStore {
   // 빌드 상태
   isBuilding: boolean
   setIsBuilding: (v: boolean) => void
+  hydrateFromLoadedProject: (project: LoadedProject) => void
 }
 
 export const useProjectStore = create<ProjectStore>((set) => ({
@@ -41,6 +45,9 @@ export const useProjectStore = create<ProjectStore>((set) => ({
   },
   setSettings: (s) =>
     set((state) => ({ settings: { ...state.settings, ...s } })),
+
+  loadedProject: null,
+  setLoadedProject: (project) => set({ loadedProject: project }),
 
   images: [],
   addImage: (img) => set((state) => ({ images: [...state.images, img] })),
@@ -75,4 +82,47 @@ export const useProjectStore = create<ProjectStore>((set) => ({
 
   isBuilding: false,
   setIsBuilding: (v) => set({ isBuilding: v }),
+
+  hydrateFromLoadedProject: (project) =>
+    set((state) => {
+      const lineCount = Math.max(project.script_lines.length, 1)
+      const imagePaths = project.images
+      const duration = 2.5
+
+      const images = imagePaths.map((path, index) => ({
+        id: crypto.randomUUID(),
+        file_id: `project-image-${index + 1}`,
+        filename: path.split('/').pop() || `image-${index + 1}`,
+        path,
+        preview_url: `file://${path}`,
+        start: `${(index * duration).toFixed(1)}s`,
+        duration: `${duration}s`,
+        scale: 1,
+        position_x: 0,
+        position_y: 0,
+      }))
+
+      const subtitles = project.script_lines.map((line, index) => ({
+        id: crypto.randomUUID(),
+        text: line,
+        start: `${(index * duration).toFixed(1)}s`,
+        duration: `${duration}s`,
+        font_size: 8,
+        color: [1, 1, 1, 1] as [number, number, number, number],
+        position_y: -0.8,
+      }))
+
+      return {
+        loadedProject: project,
+        settings: {
+          ...state.settings,
+          project_name: project.topic || project.topic_slug,
+          width: 1080,
+          height: 1920,
+        },
+        images,
+        subtitles,
+        srtFile: null,
+      }
+    }),
 }))

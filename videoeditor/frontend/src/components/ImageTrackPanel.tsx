@@ -72,14 +72,20 @@ export default function ImageTrackPanel() {
 
       <div className="space-y-2">
         {images.map((img) => (
-          <div key={img.id} className="segment-card">
+            <div key={img.id} className="segment-card">
             <div className="flex items-center gap-2">
-              <img
-                src={img.preview_url}
-                alt={img.filename}
-                className="w-12 h-12 object-cover rounded bg-dark-500"
-                onError={(e) => { (e.target as HTMLImageElement).src = '' }}
-              />
+              {img.preview_url.startsWith('file://') ? (
+                <div className="w-12 h-12 rounded bg-dark-500 flex items-center justify-center text-[10px] text-gray-400">
+                  IMG
+                </div>
+              ) : (
+                <img
+                  src={img.preview_url}
+                  alt={img.filename}
+                  className="w-12 h-12 object-cover rounded bg-dark-500"
+                  onError={(e) => { (e.target as HTMLImageElement).src = '' }}
+                />
+              )}
               <div className="flex-1 min-w-0">
                 <p className="text-sm text-white truncate">{img.filename}</p>
                 <p className="text-xs text-gray-400">

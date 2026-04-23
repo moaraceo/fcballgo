@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { BuildRequest } from '../types'
+import { BuildRequest, RenderFromProjectRequest } from '../types'
 
 const api = axios.create({ baseURL: '/api' })
 
@@ -31,6 +31,12 @@ export const uploadSrt = (file: File) => {
 
 export const buildProject = (request: BuildRequest) =>
   api.post('/build', request).then(r => r.data)
+
+export const getProject = (topicSlug: string) =>
+  api.get(`/projects/${topicSlug}`).then(r => r.data)
+
+export const renderFromProject = (request: RenderFromProjectRequest) =>
+  api.post('/render/from-project', request).then(r => r.data)
 
 export const healthCheck = () =>
   api.get('/health').then(r => r.data)

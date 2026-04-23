@@ -47,6 +47,17 @@ export interface ProjectSettings {
   capcut_drafts_path: string
 }
 
+export interface LoadedProject {
+  topic_slug: string
+  topic: string
+  script_json: string
+  assets_dir: string
+  render_dir: string
+  images: string[]
+  videos: string[]
+  script_lines: string[]
+}
+
 export interface BuildRequest {
   project_name: string
   width: number
@@ -67,4 +78,12 @@ export interface BuildRequest {
     fade_in_duration: number
     fade_out_duration: number
   }
+}
+
+export interface RenderFromProjectRequest {
+  topic_slug: string
+  width: number
+  height: number
+  fps?: number
+  audio_path?: string
 }

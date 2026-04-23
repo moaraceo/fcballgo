@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Zap, CheckCircle, AlertCircle } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { useProjectStore } from '../store/useProjectStore'
-import { buildProject } from '../api/client'
+import { buildProject, renderFromProject } from '../api/client'
 import { BuildRequest } from '../types'
 
 export default function BuildPanel() {
@@ -14,6 +14,7 @@ export default function BuildPanel() {
     narration,
     isBuilding,
     setIsBuilding,
+    loadedProject,
   } = useProjectStore()
 
   const [result, setResult] = useState<{ ok: boolean; message: string } | null>(null)
@@ -79,7 +80,35 @@ export default function BuildPanel() {
     }
   }
 
+  const handleRender = async () => {
+    if (!loadedProject) {
+      toast.error('먼저 projects에서 프로젝트를 불러와주세요.')
+      return
+    }
+
+    setIsBuilding(true)
+    setResult(null)
+    try {
+      const res = await renderFromProject({
+        topic_slug: loadedProject.topic_slug,
+        width: settings.width,
+        height: settings.height,
+        fps: 30,
+        audio_path: narration?.path,
+      })
+      setResult({ ok: true, message: `렌더 완료\n${res.final_mp4}` })
+      toast.success('final.mp4 렌더 완료')
+    } catch (err: any) {
+      const msg = err.response?.data?.detail || err.message || '렌더 실패'
+      setResult({ ok: false, message: msg })
+      toast.error(msg)
+    } finally {
+      setIsBuilding(false)
+    }
+  }
+
   const totalSegments = images.length + subtitles.length + (srtFile ? 1 : 0) + (narration ? 1 : 0)
+  const canRenderProject = Boolean(loadedProject)
 
   return (
     <div className="bg-dark-800 border-t border-dark-500 p-4">
@@ -89,17 +118,30 @@ export default function BuildPanel() {
           <span className="text-accent">{images.length} 이미지</span>
           <span className="text-yellow-400">{subtitles.length + (srtFile ? 1 : 0)} 자막</span>
           <span className="text-green-400">{narration ? '1 나레이션' : '나레이션 없음'}</span>
+          {loadedProject && (
+            <span className="text-cyan-300">프로젝트: {loadedProject.topic_slug}</span>
+          )}
         </div>
 
         {/* 빌드 버튼 */}
-        <button
-          onClick={handleBuild}
-          disabled={isBuilding || totalSegments === 0}
-          className="btn-primary flex items-center gap-2 px-6 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed"
-        >
-          <Zap size={16} className={isBuilding ? 'animate-pulse' : ''} />
-          {isBuilding ? '생성 중...' : 'CapCut 드래프트 생성'}
-        </button>
+        <div className="flex gap-2">
+          <button
+            onClick={handleRender}
+            disabled={isBuilding || !canRenderProject}
+            className="btn-primary flex items-center gap-2 px-5 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            <Zap size={16} className={isBuilding ? 'animate-pulse' : ''} />
+            {isBuilding ? '처리 중...' : 'final.mp4 렌더'}
+          </button>
+          <button
+            onClick={handleBuild}
+            disabled={isBuilding || totalSegments === 0}
+            className="btn-secondary flex items-center gap-2 px-5 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            <Zap size={16} className={isBuilding ? 'animate-pulse' : ''} />
+            {isBuilding ? '처리 중...' : 'CapCut 드래프트 생성'}
+          </button>
+        </div>
       </div>
 
       {/* 결과 메시지 */}
